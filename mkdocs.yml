@@ -11,6 +11,7 @@ copyright: "&copy; Copyright 2026, tsne-h2pack contributors."
 
 theme:
   name: readthedocs
+  custom_dir: overrides
   collapse_navigation: false
   navigation_depth: 3
   sticky_navigation: true
