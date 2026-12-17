@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use tsne-h2pack, please cite the h2-tsne paper below."
+title: "tsne-h2pack: fast t-SNE for millions of points"
+type: software
+authors:
+  - family-names: Xing
+    given-names: Xin
+    email: xxing02@gmail.com
+version: 3.3.1
+date-released: 2026-11-10
+license: MIT
+repository-code: "https://github.com/xinxing02/tsne-h2pack-python"
+url: "https://xinxing02.github.io/tsne-h2pack-python/"
+keywords:
+  - t-SNE
+  - dimensionality reduction
+  - visualization
+  - hierarchical matrices
+  - single-cell
+preferred-citation:
+  type: article
+  title: "h2-tsne: Linear-Time t-SNE via H^2 Matrix-Vector Multiplication"
+  authors:
+    - family-names: Xing
+      given-names: Xin
+  year: 2026
+  url: "https://arxiv.org/abs/2612.14547"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.14547"
+      description: "arXiv preprint"
+  repository: "https://arxiv.org/abs/2612.14547"

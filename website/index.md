@@ -1,7 +1,7 @@
 # tsne-h2pack
 
 <div class="lead" markdown>
-**t-SNE in linear time, for millions of points, in 2D or 3D.**
+**Fast t-SNE for millions of points, in 2D or 3D: a drop-in replacement for scikit-learn's TSNE, with linear cost per iteration.**
 </div>
 
 <div class="split" markdown>
@@ -20,6 +20,8 @@ Y = TSNE(n_jobs=8).fit_transform(X)
 ```
 
 Wheels for Linux x86-64 and Apple Silicon macOS, Python 3.10–3.14.
+
+The method, h2-tsne, is described in the paper [arXiv:2612.14547](https://arxiv.org/abs/2612.14547).
 
 </div>
 <div class="split-figure" markdown>
@@ -66,6 +68,10 @@ Optimization time on 12 threads (Apple M5 Max), 1000 iterations, mouse brain cel
 |---|---|---|---|---|---|
 | 2D | 2.2 s | 3.5 s | 7.7 s | 15.1 s | 27.8 s |
 | 3D | 7.4 s | 17.6 s | 39.3 s | 106.6 s | 172.4 s |
+
+![2D optimization time against data size](assets/opt_time_2d.png)
+
+<p class="figure-caption">2D optimization time in seconds, on log scales, for 1, 4, 8 and 12 threads. Every t-SNE library optimizes the same P matrix; UMAP is shown for reference.</p>
 
 In 2D, doubling the data roughly doubles the time. Going from 1 to 12 threads speeds the optimization up 3.8–6.2× in 2D and 7.4–10.2× in 3D, depending on size. The advantage shows from about 50K points; below about 10K, any t-SNE library is fast. [Full benchmarks &rarr;](benchmarks.md)
 

@@ -1,9 +1,22 @@
-# tsne-h2pack: High-Performance t-SNE with H2Pack Acceleration
+# tsne-h2pack: fast t-SNE for millions of points
 
+[![PyPI](https://img.shields.io/pypi/v/tsne-h2pack.svg)](https://pypi.org/project/tsne-h2pack/)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.14547-b31b1b.svg)](https://arxiv.org/abs/2612.14547)
+[![Docs](https://img.shields.io/badge/docs-online-blue.svg)](https://xinxing02.github.io/tsne-h2pack-python/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A high-performance, sklearn-compatible implementation of t-SNE with H2Pack acceleration for large-scale dimensionality reduction.
+**Fast t-SNE for millions of points, in 2D or 3D: a drop-in replacement for scikit-learn's `TSNE`.**
+tsne-h2pack computes t-SNE's all-pairs repulsion with an H² matrix, so each iteration costs O(N).
+It embeds 1M points in about 70 seconds end to end on a laptop, k-NN search included.
+
+tsne-h2pack implements **h2-tsne**, described in the paper
+[h2-tsne: Linear-Time t-SNE via H² Matrix-Vector Multiplication](https://arxiv.org/abs/2612.14547) (arXiv:2612.14547).
+Documentation: <https://xinxing02.github.io/tsne-h2pack-python/>
+
+![2D optimization time against data size for tsne-h2pack, FIt-SNE, openTSNE and UMAP](https://raw.githubusercontent.com/xinxing02/tsne-h2pack-python/main/website/assets/opt_time_2d.png)
+
+*2D optimization time, on the same k-NN graph and P matrix for every t-SNE library, 50K–1M mouse brain cells, Apple M5 Max.*
 
 ---
 
@@ -277,11 +290,25 @@ python benchmarks/sweep.py --dry-run
 
 ### Citation
 
-If you use tsne-h2pack in your research, please cite:
+If you use tsne-h2pack in your research, please cite the paper:
+
+```bibtex
+@misc{xing2026h2tsne,
+  title         = {h2-tsne: Linear-Time t-SNE via H$^2$ Matrix-Vector Multiplication},
+  author        = {Xing, Xin},
+  year          = {2026},
+  eprint        = {2612.14547},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.14547}
+}
+```
+
+and, if you like, the software:
 
 ```bibtex
 @software{tsne_h2pack,
-  title = {tsne-h2pack: High-Performance t-SNE with H2Pack Acceleration},
+  title = {tsne-h2pack: fast t-SNE for millions of points},
   author = {Xing, Xin},
   year = {2026},
   url = {https://github.com/xinxing02/tsne-h2pack-python}

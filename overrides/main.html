@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{% block htmltitle %}
+  <title>{% if page and page.is_homepage %}tsne-h2pack: fast t-SNE for millions of points{% elif page and page.title %}{{ page.title }} - {{ config.site_name }}{% else %}{{ config.site_name }}{% endif %}</title>
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   <meta name="google-site-verification" content="9NWK6tPNhk4JhDZX4Erjf8vJ6JEMocv0Adhqi9tQOrI" />

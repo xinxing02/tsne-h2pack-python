@@ -5,14 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tsne-h2pack"
 version = "3.3.1"
-description = "High-performance t-SNE with H2Pack acceleration (sklearn compatible, native builds)"
+description = "Fast t-SNE for millions of points: a scikit-learn TSNE replacement with linear-time H2 matrix acceleration, 2D and 3D"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
     {name = "Xin Xing", email = "xxing02@gmail.com"}
 ]
-keywords = ["machine-learning", "dimensionality-reduction", "tsne", "manifold-learning"]
+keywords = ["tsne", "t-sne", "fast-tsne", "dimensionality-reduction", "visualization", "single-cell", "scikit-learn", "hierarchical-matrices", "manifold-learning", "machine-learning"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
@@ -61,6 +61,7 @@ Documentation = "https://xinxing02.github.io/tsne-h2pack-python/"
 Repository = "https://github.com/xinxing02/tsne-h2pack-python"
 Issues = "https://github.com/xinxing02/tsne-h2pack-python/issues"
 Changelog = "https://github.com/xinxing02/tsne-h2pack-python/blob/main/CHANGELOG.md"
+Paper = "https://arxiv.org/abs/2612.14547"
 
 [tool.setuptools]
 packages = ["tsne_h2pack", "tsne_h2pack._lib"]

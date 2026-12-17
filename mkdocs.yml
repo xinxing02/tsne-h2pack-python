@@ -1,5 +1,5 @@
 site_name: tsne-h2pack
-site_description: Linear-time t-SNE with H² matrix acceleration. A drop-in replacement for sklearn.manifold.TSNE.
+site_description: "Fast t-SNE for millions of points, in 2D or 3D: a drop-in replacement for scikit-learn's TSNE with linear cost per iteration (H² matrices)."
 site_author: Xin Xing
 site_url: https://xinxing02.github.io/tsne-h2pack-python/
 repo_url: https://github.com/xinxing02/tsne-h2pack-python
